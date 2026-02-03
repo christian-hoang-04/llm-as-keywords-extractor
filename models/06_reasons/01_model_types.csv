@@ -1,0 +1,6 @@
+Loại model,Số lượng gợi ý,Lý do phải có trong paper A*,Tại sao không bỏ qua?
+Traditional / unsupervised,2–3,"Baseline kinh điển, rẻ, không cần compute. Reviewers luôn yêu cầu để chứng minh ""LLM đáng giá"".","Nếu thiếu → paper bị coi ""no strong baselines"", dễ reject."
+Embedding-based (dense),1–2,"SOTA hiện tại cho semantic keyword extraction (KeyBERT, Sentence-BERT). Gap giữa embedding và LLM là điểm so sánh quan trọng.","Không có → reviewers hỏi ""so với embedding-based thì sao?""."
+Open-source LLM nhỏ (local),2,"Core của bạn: Chạy local (Ollama), miễn phí, zero-shot/few-shot. Chứng minh LLM nhỏ đủ mạnh cho biomedical.","Không có → không thể run experiments local, paper kém reproducible."
+Open-source LLM trung/lớn,1 (optional),"Scale-up để so sánh (8B vs. 70B). Nếu fine-tune, dùng 8B làm base.",Optional vì compute cao; nếu bỏ thì vẫn ok nếu có closed-source.
+Closed-source SOTA,1,"Baseline mạnh nhất (GPT-4o mini/Claude Haiku). Tăng credibility khi so sánh với ""state-of-the-art"".","Không có → reviewers hỏi ""so với GPT-4 thì sao?"". Nhưng chỉ dùng subset nhỏ để tiết kiệm."

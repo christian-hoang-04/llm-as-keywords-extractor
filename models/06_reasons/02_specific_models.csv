@@ -1,0 +1,9 @@
+Loại,Model cụ thể,Kích cỡ (params),Lý do chọn cụ thể này,Compute cần thiết,Lý do không chọn model khác
+Traditional,TextRank,-,"Kinh điển, unsupervised, không cần train. Dễ implement (gensim).","CPU, vài phút",Không chọn RAKE vì TextRank mạnh hơn trên scientific text.
+Traditional,YAKE,-,"Unsupervised, nhanh, tốt cho short text (abstract).","CPU, vài phút",Không chọn MAUI (cũ) hoặc TopicRank (chậm hơn).
+Embedding-based,KeyBERT (all-MiniLM-L6-v2),~22M,"Baseline embedding SOTA cho keyword extraction. Nhẹ, nhanh, semantic tốt.","CPU/GPU nhẹ, 10–30 phút",Không chọn paraphrase-MiniLM vì all-MiniLM mạnh hơn trên scientific.
+Embedding-based,Sentence-BERT (all-mpnet-base-v2),~110M,Mạnh hơn KeyBERT ở semantic similarity. Dùng để so sánh với LLM.,"GPU 8GB, 1–2h",Optional nếu bạn muốn giữ nhẹ; e5-large mạnh hơn nhưng nặng hơn.
+Open-source LLM nhỏ,LLaMA 3.1 8B,8B,"Mạnh nhất trong 8B class (2025), zero-shot/few-shot tốt cho extraction. Chạy local Ollama.","GPU 8–16GB (Q4/Q5), hoặc CPU chậm",Không chọn LLaMA 2 7B (cũ hơn); Mistral 7B là alternative tốt.
+Open-source LLM nhỏ,Mistral 7B / Phi-3 Mini (3.8B),7B / 3.8B,"Rất mạnh cho text generation, nhanh hơn LLaMA 8B ở một số task. Ollama hỗ trợ tốt.",GPU 8GB hoặc CPU,Phi-3 Mini nếu bạn muốn siêu nhẹ (3.8B).
+Open-source LLM trung/lớn,LLaMA 3.1 70B (Q4),70B,"Scale-up để so sánh (8B vs. 70B). Nếu không chạy local, dùng Groq API free tier.",GPU 48GB+ hoặc API,"Optional – nếu không có compute, bỏ và dùng GPT-4o mini thay thế."
+Closed-source SOTA,GPT-4o mini / Claude 3 Haiku,-,Baseline mạnh nhất hiện tại (2025–2026). Rẻ (~0.15–0.6$/1M tokens). Zero-shot tốt.,API (~100–300k VND cho 2k–5k inst),GPT-4o full tốn quá; Claude 3.5 Sonnet mạnh nhưng đắt hơn.

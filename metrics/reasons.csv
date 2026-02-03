@@ -1,0 +1,8 @@
+Category,Metrics cụ thể,Áp dụng cho,Lý do dùng / Cite nguồn
+Exact-Match,"P@K, R@K, F1@K (K=5,10,15)",All models,"Standard IR, so sánh baselines (PubMedAKE gốc)."
+Fuzzy Matching,"Fuzzy F1 (Levenshtein d ≤1, ≤2, ≤3)",All models,Xử lý biến thể (AISD 2025).
+Partial Token,"Partial F1 (Porter stemmer, overlap ≥60%)",All models,Từ PubMedAKE gốc.
+Semantic,Semantic F1 (Sentence-BERT cos sim >0.75),LLM-based,Highlight strength LLM.
+Human Calibration,"Fleiss' Kappa, Pearson corr human-LLM",LLM judge vs. non-expert,Chứng minh judge reliable.
+Correlation,Pearson/Spearman knowledge vs. F1,Per sub-domain,Core novelty của bạn.
+Efficiency,"TES, Inference time, Tokens used",LLM models,Cân bằng performance + cost (AISD 2025).

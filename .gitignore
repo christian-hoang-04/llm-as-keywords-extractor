@@ -1,0 +1,3 @@
+# Bỏ qua toàn bộ folder data lớn (PubMedAKE raw + filtered)
+data_processing/PubMedAKE/
+data_processing/PubMedAKE_quality/
